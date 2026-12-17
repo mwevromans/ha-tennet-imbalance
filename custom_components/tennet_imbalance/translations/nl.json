@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TenneT onbalans",
+        "description": "Live Nederlandse onbalansprijzen en regelvermogen uit de TenneT API. Je hebt een eigen gratis API-key nodig: vraag die aan op [{url}]({url}).",
+        "data": {
+          "api_key": "API-key"
+        },
+        "data_description": {
+          "api_key": "De key uit het TenneT API developer portal. Hij wordt alleen in Home Assistant bewaard."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nieuwe TenneT API-key",
+        "description": "TenneT accepteert de API-key niet meer. Vul een geldige key in; aanvragen kan op [{url}]({url}).",
+        "data": {
+          "api_key": "API-key"
+        },
+        "data_description": {
+          "api_key": "De key uit het TenneT API developer portal. Hij wordt alleen in Home Assistant bewaard."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "TenneT weigert deze API-key.",
+      "cannot_connect": "De TenneT API is niet bereikbaar. Probeer het later opnieuw."
+    },
+    "abort": {
+      "single_instance_allowed": "TenneT onbalans is al ingesteld.",
+      "reauth_successful": "De nieuwe API-key werkt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TenneT onbalans",
+        "data": {
+          "update_interval": "Bijwerkinterval",
+          "price_unit": "Prijseenheid"
+        },
+        "data_description": {
+          "update_interval": "Seconden tussen twee aanroepen naar TenneT (60 tot 900). TenneT publiceert elke 12 seconden een nieuw punt.",
+          "price_unit": "Eenheid van de drie prijssensoren. Na een wissel vraagt Home Assistant (onder Reparaties) wat er met hun eerdere langetermijnstatistieken moet gebeuren."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mid_price": {
+        "name": "Onbalansprijs"
+      },
+      "max_upward_price": {
+        "name": "Hoogste opregelprijs"
+      },
+      "min_downward_price": {
+        "name": "Laagste afregelprijs"
+      },
+      "regulation_power": {
+        "name": "Regelvermogen",
+        "state_attributes": {
+          "upward_mw": {
+            "name": "Opregelen"
+          },
+          "downward_mw": {
+            "name": "Afregelen"
+          }
+        }
+      },
+      "data_time": {
+        "name": "Tijd van de data"
+      }
+    }
+  }
+}

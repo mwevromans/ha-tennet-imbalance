@@ -1,0 +1,76 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TenneT imbalance",
+        "description": "Live Dutch imbalance prices and regulation power from the TenneT API. You need your own free API key: request one at [{url}]({url}).",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key from the TenneT API developer portal. It is only stored in Home Assistant."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New TenneT API key",
+        "description": "TenneT no longer accepts the API key. Enter a valid key; you can request one at [{url}]({url}).",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The key from the TenneT API developer portal. It is only stored in Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "TenneT rejected this API key.",
+      "cannot_connect": "Could not reach the TenneT API. Try again later."
+    },
+    "abort": {
+      "single_instance_allowed": "TenneT imbalance is already set up.",
+      "reauth_successful": "The new API key works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TenneT imbalance",
+        "data": {
+          "update_interval": "Update interval",
+          "price_unit": "Price unit"
+        },
+        "data_description": {
+          "update_interval": "Seconds between calls to TenneT (60 to 900). TenneT publishes a new point every 12 seconds.",
+          "price_unit": "Unit of the three price sensors. After a change, Home Assistant asks (under Repairs) what to do with their earlier long-term statistics."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "mid_price": {
+        "name": "Imbalance price"
+      },
+      "max_upward_price": {
+        "name": "Highest upward regulation price"
+      },
+      "min_downward_price": {
+        "name": "Lowest downward regulation price"
+      },
+      "regulation_power": {
+        "name": "Regulation power",
+        "state_attributes": {
+          "upward_mw": {
+            "name": "Upward"
+          },
+          "downward_mw": {
+            "name": "Downward"
+          }
+        }
+      },
+      "data_time": {
+        "name": "Data time"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entity": {
+    "sensor": {
+      "mid_price": {
+        "default": "mdi:scale-unbalanced"
+      },
+      "max_upward_price": {
+        "default": "mdi:arrow-up-bold"
+      },
+      "min_downward_price": {
+        "default": "mdi:arrow-down-bold"
+      },
+      "regulation_power": {
+        "default": "mdi:transmission-tower"
+      },
+      "data_time": {
+        "default": "mdi:clock-outline"
+      }
+    }
+  }
+}
